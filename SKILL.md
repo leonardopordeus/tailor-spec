@@ -1,6 +1,6 @@
 ---
 name: simple-spec-driven
-description: "Spec-driven development workflow for shaping work before coding. Use this whenever the user wants to plan a feature, write a spec, define requirements, think through architecture, break work into tasks, or references `.specs/`. Also use it when the user asks to think before implementing, wants requirements/design/tasks documents, or needs an existing spec updated. Always use phased review: create `requirements.md` -> wait for approval -> create `design.md` -> wait for approval -> create `tasks.md` -> wait for approval -> implement."
+description: "Spec-driven development workflow for shaping work before coding. Use this whenever the user wants to plan a feature, write a spec, define requirements, think through architecture, break work into tasks, or references `.specs/`. Also use it when the user asks to think before implementing, wants requirements/design/tasks documents, or needs an existing spec updated."
 ---
 
 # Spec-Driven Development
@@ -15,10 +15,7 @@ Start by determining whether the user wants:
 
 If a spec already exists, read it first and continue from the current phase instead of recreating everything blindly.
 
-Before drafting any phase, complete the `Repo-Rule Preflight` below.
-
-After the preflight, check whether the request is missing information that would materially change the spec.
-Ask targeted clarifying questions when needed, especially about:
+Before drafting any phase, complete the `Repo-Rule Preflight` below, then check whether the request is missing information that would materially change the spec. Ask targeted clarifying questions when needed, especially about:
 - User goals and success criteria
 - Scope boundaries and out-of-scope work
 - Constraints, dependencies, or integrations
@@ -41,7 +38,7 @@ Stay aligned with the user's requested scope:
 
 Do not start implementation unless the user has clearly asked for it or approved moving past planning.
 
-## Choosing A Feature Name
+## Choosing a Feature Name
 
 Pick a short kebab-case feature name that describes the capability, for example `user-auth`, `billing-export`, or `search-filters`.
 
@@ -104,7 +101,7 @@ Only after approval. Follow tasks in order. Mark each as complete (`- [x]`) when
 
 If implementation pressure reveals missing or contradictory spec details, stop and surface the gap instead of silently deviating.
 
-## Working With Existing Specs
+## Working with Existing Specs
 
 If `.specs/<feature-name>/` already exists:
 - Read the existing documents before editing
@@ -128,6 +125,3 @@ Good specs are:
 
 - Spec files are committed alongside code
 - One spec per feature, in its own folder
-- Always run the repo-rule preflight before drafting or updating a phase
-- If a spec already exists, read it before doing anything
-- Prefer agent-native instruction files over inventing new repo-rule conventions
