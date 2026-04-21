@@ -15,19 +15,21 @@ Start by determining whether the user wants:
 
 If a spec already exists, read it first and continue from the current phase instead of recreating everything blindly.
 
-Before drafting, check whether the request is missing information that would materially change the spec.
+Before drafting any phase, complete the `Repo-Rule Preflight` below.
+
+After the preflight, check whether the request is missing information that would materially change the spec.
 Ask targeted clarifying questions when needed, especially about:
 - User goals and success criteria
 - Scope boundaries and out-of-scope work
 - Constraints, dependencies, or integrations
 - Edge cases, failure handling, or rollout expectations
 
-If the prompt is already clear enough to draft the current phase, proceed without extra clarification. Still stop for explicit approval before moving to the next phase.
+Only ask questions that cannot be answered from repo guidance, rule files, or the existing spec state. If the prompt is already clear enough after the preflight, proceed without extra clarification. Still stop for explicit approval before moving to the next phase.
 
 ## Workflow
 
 ```text
-requirements.md -> review -> design.md -> review -> tasks.md -> review -> implement
+repo-rule preflight -> requirements.md -> review -> design.md -> review -> tasks.md -> review -> implement
 ```
 
 Always use phased review before implementation because it reduces rework and exposes mistakes early.
@@ -48,6 +50,16 @@ Create or update files under:
 ```text
 .specs/<feature-name>/
 ```
+
+## Repo-Rule Preflight
+
+Complete this step before drafting or updating any phase.
+
+- Read agent-native instruction files first when they exist, such as `AGENTS.md`, `CLAUDE.md`, or equivalent repo-local guidance for the active tools
+- Read related project documents when they can change the spec, such as `README`, `CONTRIBUTING`, architecture notes, or existing approved spec documents
+- Prefer repo-local instructions over generic assumptions
+- Respect custom rule files if the repo already uses them, but do not introduce a new custom constitution convention by default
+- Surface conflicts between rule sources instead of silently prioritizing one when the outcome would materially change the work
 
 ## Phase 1 - Requirements
 
@@ -96,7 +108,9 @@ If implementation pressure reveals missing or contradictory spec details, stop a
 
 If `.specs/<feature-name>/` already exists:
 - Read the existing documents before editing
+- Re-run the repo-rule preflight before changing the spec if repo guidance may have changed
 - Preserve decisions that appear approved unless the user asks to revisit them
+- If newly discovered repo instructions conflict with approved spec decisions, surface the conflict before rewriting the spec
 - Update only the phases that need changes, but keep cross-file consistency
 - If requirements change, revisit design and tasks as needed instead of leaving them stale
 
@@ -114,4 +128,6 @@ Good specs are:
 
 - Spec files are committed alongside code
 - One spec per feature, in its own folder
+- Always run the repo-rule preflight before drafting or updating a phase
 - If a spec already exists, read it before doing anything
+- Prefer agent-native instruction files over inventing new repo-rule conventions
