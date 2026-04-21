@@ -1,6 +1,6 @@
 ---
 name: simple-spec-driven
-description: Spec-driven development workflow for shaping work before coding. Use this whenever the user wants to plan a feature, write a spec, define requirements, think through architecture, break work into tasks, or references `.specs/`. Also use it when the user asks to think before implementing, wants requirements/design/tasks documents, or needs an existing spec updated. Always use phased review: create `requirements.md` -> wait for approval -> create `design.md` -> wait for approval -> create `tasks.md` -> wait for approval -> implement.
+description: "Spec-driven development workflow for shaping work before coding. Use this whenever the user wants to plan a feature, write a spec, define requirements, think through architecture, break work into tasks, or references `.specs/`. Also use it when the user asks to think before implementing, wants requirements/design/tasks documents, or needs an existing spec updated. Always use phased review: create `requirements.md` -> wait for approval -> create `design.md` -> wait for approval -> create `tasks.md` -> wait for approval -> implement."
 ---
 
 # Spec-Driven Development
