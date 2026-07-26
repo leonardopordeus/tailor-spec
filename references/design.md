@@ -1,16 +1,18 @@
 # Design: [Feature Name]
 
+Status: Draft
+
 ## Overview
 
 [1-2 paragraphs describing the technical approach and why it fits the requirements.]
 
 ## Architecture
 
-[Describe components, modules, services, and how data or control flows between them.]
+[Components, modules, services, and how data or control flows between them.]
 
 ## Data Model
 
-[Describe any new or modified data structures, schemas, storage changes, or types.]
+[New or modified data structures, schemas, storage changes, or types.]
 
 ## Key Decisions
 
@@ -24,12 +26,8 @@
 ## Edge Cases & Error Handling
 
 - [Scenario]: [How it's handled] _(Requirements: R3)_
-- [Scenario]: [How it's handled] _(Requirements: R3)_
 
 ## Requirements Coverage
-
-Every active requirement ID must appear somewhere above; withdrawn criteria need no row.
-List any that are deliberately not addressed by this design and say why.
 
 | Requirement | Addressed by |
 |---|---|
@@ -37,14 +35,16 @@ List any that are deliberately not addressed by this design and say why.
 | R2 | [Section or decision] |
 | R3 | [Section or decision] |
 
+<!-- Every active requirement needs a row. If existing behavior already satisfies one, name
+that behavior as its coverage rather than leaving it out. -->
+
 ## Testability
 
-[Anything in this design that constrains how requirements can be verified — a boundary with
-no seam to test against, an external dependency that cannot be faked, state that is hard to
-observe. Note design changes made to keep a requirement verifiable.]
+[Anything here that constrains how requirements can be verified — a boundary with no seam to
+test against, an external dependency that cannot be faked, state that is hard to observe.
+Note design changes made to keep a requirement verifiable.]
 
-How each requirement is actually verified belongs in `test-plan.md`, written alongside this
-document.
+<!-- How each requirement is actually verified belongs in `test-plan.md`. -->
 
 ## Dependencies
 
