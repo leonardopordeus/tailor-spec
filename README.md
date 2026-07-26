@@ -41,7 +41,8 @@ Output lands in `.specs/<feature-name>/` and is committed alongside the code.
 simple-spec-driven/
 ├── SKILL.md                  # Workflow, phase rules, and the full ruleset
 ├── README.md                 # This file
-└── references/               # Templates only — the rules live in SKILL.md
+└── references/               # Spec templates and optional repository-guidance starter
+    ├── AGENTS.md             # Optional starting point when a repository has no agent guidance
     ├── ears.md               # The acceptance-criteria format, defined once for both paths
     ├── compact-spec.md       # Compact path, whole spec: goal, criteria, approach, verification, tasks
     ├── requirements.md       # Full path: problem statement, criteria, out of scope
@@ -62,6 +63,12 @@ branch protection, CI stages, commit and PR conventions.
 Document these in your `AGENTS.md` / `CLAUDE.md` and enforce them in CI. The preflight reads
 those files before any phase is drafted, so they are respected without the skill hardcoding
 tools it cannot see or run.
+
+If a repository has no agent-native guidance, [`references/AGENTS.md`](references/AGENTS.md) is
+an optional, standalone starting point. It separates reusable working rules from a project-command
+section that must be filled with the repository's actual commands and thresholds. The skill does
+not depend on this example: its preflight works with whatever agent-native guidance the target
+repository already uses.
 
 The reason for the split is enforcement: a spec cannot make a scan happen. Listing gates it
 does not control turns a spec into decoration that reads like authority — and an agent can
