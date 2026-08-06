@@ -2,7 +2,7 @@
 
 <!--
 Suggested starting point for a repository's agent guidance. This file does not govern the
-simple-spec-driven skill repository. Before copying it into another repository, replace every
+tailor-spec skill repository. Before copying it into another repository, replace every
 placeholder, remove sections that do not apply, and add stable project-specific rules that an
 agent cannot reliably infer from the codebase.
 -->

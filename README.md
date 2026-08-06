@@ -1,4 +1,4 @@
-# simple-spec-driven
+# tailor-spec
 
 An agent-agnostic skill that turns fuzzy feature requests into concrete implementation plans.
 Works with any coding agent that follows a SKILL.md / AGENTS.md convention (Claude Code,
@@ -38,7 +38,7 @@ Output lands in `.specs/<feature-name>/` and is committed alongside the code.
 ## Structure
 
 ```text
-simple-spec-driven/
+tailor-spec/
 ├── SKILL.md                  # Workflow, phase rules, and the full ruleset
 ├── README.md                 # This file
 └── references/               # Spec templates and optional repository-guidance starter

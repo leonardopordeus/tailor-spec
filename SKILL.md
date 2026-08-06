@@ -1,5 +1,5 @@
 ---
-name: simple-spec-driven
+name: tailor-spec
 description: "Spec-driven workflow for shaping a feature before coding. Use when the user wants to plan a feature, write or update a spec, define requirements, work through design, plan verification, break work into tasks, or references `.specs/`."
 ---
 
