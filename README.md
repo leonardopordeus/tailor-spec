@@ -35,6 +35,38 @@ is resumed later or repo guidance changes, not on every phase.
 
 Output lands in `.specs/<feature-name>/` and is committed alongside the code.
 
+## The process
+
+The full path is a V. The left arm decomposes the feature; the right arm closes it. Each level
+is checked by the level facing it, at the boundary that level actually claims — not at whatever
+is easiest to write.
+
+```text
+  ↓ SPECIFY                         VERIFY ↑
+
+  requirements.md ─────────────────────────→ R<n> rows in the matrix
+  externally visible behaviour               acceptance or integration level
+    \                                    /
+      design.md + test-plan.md ────────→ S<n> rows in the matrix
+      components, decisions, seams       seams no requirement names
+        \                            /
+         tasks.md ─────────────────→ unit tests
+         ordered work                close a task, never a requirement
+           \                      /
+            ─── implementation ───
+```
+
+Every row on the right arm exists before implementation starts. `test-plan.md` is written beside
+`design.md` because deciding how a requirement will be observed often changes the design that has
+to support it; the unit tests come one level lower, owned by the task that produces the code.
+
+Each level of the left arm ends in an approval gate recorded on the document's `Status` line. The
+repo-rule preflight runs once before the arm begins, and the project's standing gates sit outside
+the V entirely.
+
+The compact path is the same V folded into one document — the same levels and the same pairings
+at lower fidelity, with one approval gate instead of three.
+
 ## Structure
 
 ```text
