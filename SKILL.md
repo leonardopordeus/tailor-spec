@@ -15,20 +15,23 @@ Pick a short kebab-case feature name describing the capability — `user-auth`, 
 
 Two shapes. Decide which, and say so in a sentence. The user should never have to pick process vocabulary.
 
-**Full** — four documents, three review gates. Use when any of these hold:
+**Compact** — one `compact-spec.md`, one gate. This is the default. Start here unless the work
+escalates it.
 
-- spans components that are deployed or owned separately
-- breaks compatibility on a public contract: API, CLI, schema, event
-- data migration or irreversible state change
-- auth, permissions, secrets, or PII
-- new external dependency or integration
-- rollback is hard, slow, or unproven
+**Full** — four documents, three review gates. Escalate when any of these hold:
 
-A backward-compatible addition — an optional flag, a new field, an endpoint alongside the
-existing one — is not a compatibility break and does not on its own trigger the full path.
-Neither does touching several files inside one deployable unit.
+- spans components that are deployed or owned separately — several files inside one deployable unit does not count
+- breaks compatibility on a public contract: API, CLI, schema, event — a backward-compatible addition does not count: an optional flag, a new field, an endpoint alongside the existing one
+- data migration or irreversible state change — a migration that only adds, and that the feature can run without, does not count
+- auth, permissions, secrets, or PII — the feature decides or stores it, rather than passing through what an existing mechanism already decided
+- new external dependency or integration — a new service, protocol, or vendor, rather than another call against one already in use
+- rollback is hard, slow, or unproven — the change would outlive a revert, not merely that nobody has reverted this area before
 
-**Compact** — one `compact-spec.md`, one gate. The default when none of those hold.
+When a trigger is borderline, stay compact and say which one you weighed and why it fell short.
+A compact spec can be promoted mid-flight; a full one spent on small work is already spent.
+
+The first review gate covers the weight as well as the draft. If the user says it is the wrong
+shape, change shape before continuing.
 
 If the user asks for a specific weight, or for a single phase, do that instead.
 
@@ -40,6 +43,10 @@ else was approved against a smaller understanding of the work, so carry it acros
 it still holds, and open the expanded documents at `Draft` for review rather than inheriting
 the compact spec's approval.
 
+The reverse is rarer but allowed: full-path documents still at `Draft`, on work that turns out
+to hold no trigger, collapse into a single `compact-spec.md`. Anything already `Approved` stays
+where it is — demoting past an approval throws away review the user already gave.
+
 ## Workflow
 
 ```text
@@ -47,7 +54,7 @@ compact:  preflight -> compact-spec.md -> review -> implement -> verify
 full:     preflight -> requirements.md -> review -> design.md + test-plan.md -> review -> tasks.md -> review -> implement -> verify
 ```
 
-Review before implementation because it reduces rework and exposes mistakes early. Complete one phase at a time and stop for approval before the next. Do not merge phases into a single draft — design and test plan are the one exception, written and reviewed together.
+Review before implementation because it reduces rework and exposes mistakes early. Complete one phase at a time and stop for approval before the next. On the full path, do not merge phases into a single draft — design and test plan are the one exception, written and reviewed together. The compact path is one phase by design, not a merged full path.
 
 Do not start implementation unless the user has asked for it or approved moving past planning.
 

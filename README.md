@@ -8,15 +8,20 @@ Cursor, and others).
 
 The agent picks the weight of the spec from the shape of the work, and says which it chose:
 
-- **Compact** — one `compact-spec.md`, one approval gate. The default.
-- **Full** — requirements, design + test plan, tasks. Four documents, three gates. Used when
-  the change spans separately deployed or owned components, breaks compatibility on a public
-  contract, migrates data, involves auth or PII, adds an external dependency or integration,
-  or is hard to roll back. A backward-compatible addition is not a break, and several files inside one
-  deployable unit is not multiple components.
+- **Compact** — one `compact-spec.md`, one approval gate. The default, and where a borderline
+  call lands.
+- **Full** — requirements, design + test plan, tasks. Four documents, three gates. Escalated to
+  when the change spans separately deployed or owned components, breaks compatibility on a public
+  contract, migrates data, decides or stores auth or PII, adds an external dependency or
+  integration, or would outlive a revert. Every trigger carries a limit that keeps it from
+  swallowing ordinary work — a backward-compatible addition is not a break, several files inside
+  one deployable unit is not multiple components, and one more call against a service already in
+  use is not a new integration.
 
 A compact spec that outgrows itself gets split into the full set, keeping its requirement IDs;
-the expanded documents go back to `Draft` for review rather than inheriting the approval.
+the expanded documents go back to `Draft` for review rather than inheriting the approval. The
+reverse runs only while the full documents are still `Draft`, so an approval already given is
+never thrown away.
 
 Acceptance criteria carry stable `R<n>` IDs, and every design decision, verification row, and
 task references them — so a requirement change points straight at the work it affects. Every
