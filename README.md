@@ -210,6 +210,7 @@ tailor-spec/
 └── references/               # Spec templates and optional repository-guidance starter
     ├── AGENTS.md             # Optional starting point when a repository has no agent guidance
     ├── ears.md               # The acceptance-criteria format, defined once for both paths
+    ├── refinement.md         # How requirements are refined: sweep, classify, ask once, stop
     ├── compact-spec.md       # Compact path, whole spec: intent, criteria, design, risks, verification, plan
     ├── requirements.md       # Full path: intent, criteria, out of scope
     ├── design.md             # Full path: architecture, data model, decisions, coverage, testability
