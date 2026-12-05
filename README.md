@@ -38,6 +38,11 @@ Once, before the first phase is drafted, a repo-rule preflight reads `AGENTS.md`
 or equivalent agent-native guidance so specs align with local conventions — re-run when a spec
 is resumed later or repo guidance changes, not on every phase.
 
+Before drafting, the agent sweeps the request for gaps — business rules, user workflows, and
+the unusual conditions where defects hide — and settles each one: asks, recommends, assumes,
+excludes, or drops it. Only what is unsafe to guess becomes a question, asked once in a
+single batch; the rest lands in the draft for the normal review gate.
+
 Output lands in `.specs/<feature-name>/` and is committed alongside the code.
 
 ## Installation
