@@ -40,8 +40,9 @@ is resumed later or repo guidance changes, not on every phase.
 
 Before drafting, the agent sweeps the request for gaps — business rules, user workflows, and
 the unusual conditions where defects hide — and settles each one: asks, recommends, assumes,
-excludes, or drops it. Only what is unsafe to guess becomes a question, asked once in a
-single batch; the rest lands in the draft for the normal review gate.
+excludes, or drops it. Only what is unsafe to guess becomes a question, asked in a single
+initial batch; follow-ups are limited to contradictions or newly revealed points unsafe to guess.
+Relevant findings land in the draft for the normal review gate; dropped items are omitted.
 
 Output lands in `.specs/<feature-name>/` and is committed alongside the code.
 
