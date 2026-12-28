@@ -1,8 +1,29 @@
 # tailor-spec
 
-An agent-agnostic skill that turns fuzzy feature requests into concrete implementation plans.
-Works with any coding agent that follows a SKILL.md / AGENTS.md convention (Claude Code,
-Codex, Agy, Cursor, and others).
+**Spec-driven development where "done" has to be proven.**
+
+Coding agents are good at saying a feature is finished. tailor-spec makes them show it. Before any
+code is written, every requirement gets the check that will prove it. The feature is finished only
+when each of those checks has run and its evidence is recorded.
+
+It is a skill in plain Markdown. You describe a feature, the agent writes a spec sized to the
+change, and you approve it before it codes.
+
+## What makes it different
+
+tailor-spec applies the V-model: each level of the spec is paired with the check that closes it.
+
+- **Proof is planned before the code.** Deciding how a requirement will be checked happens during
+  design, while it can still change the design.
+- **Passing unit tests is not enough.** They close a task. A requirement closes only with an
+  acceptance or integration check, at the boundary where the behavior is visible.
+- **An open check blocks "done".** A feature with a skipped or deferred check cannot be `Verified`,
+  and only a `Verified` feature becomes part of the system record.
+- **Delivered behavior keeps its checks.** Rules are stored with the tests that prove them, so the
+  next feature knows what it must not break.
+
+It works with any agent that follows a SKILL.md / AGENTS.md convention, such as Claude Code, Codex,
+Agy and Cursor.
 
 ## How it works
 
