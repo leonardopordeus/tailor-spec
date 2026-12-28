@@ -48,3 +48,14 @@ Publish the candidate and map together in one reviewed change with the implement
 Never leave partial writes on failure. Preserve unrelated working edits. A replay with
 identical mapped content makes no edits. Show added, revised and retired IDs per owner.
 If review reveals changed obligations, reopen affected work and verify before retrying.
+
+## Archive on finalization
+
+After successful reconciliation, move only the completed feature directory to
+`.specs/archive/<feature-name>/` with its map, approvals and evidence in the same
+change. Keep Verified. Fix relative links and verify the destination before removing
+the active copy. Never overwrite history. For a different delivery with a colliding
+name, use a unique suffix. For the same delivery already archived, return its path
+without replaying old changes. If identity is ambiguous, stop. A sync-only request
+leaves the feature in place. Treat mapped, published work as delivered for routing.
+On failure keep the feature active and report the blocker. Never archive open work.

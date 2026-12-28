@@ -260,8 +260,9 @@ line itself are the workflow running as designed, and reset nothing.
 
 ## Finalization
 
-When asked to finalize a Verified feature, follow `references/sync.md`. A verification-only
+When asked to sync or finalize a Verified feature, follow `references/sync.md`. A verification-only
 request ends at Verified. Report pending consolidation separately from verification.
+Finalize includes archival after successful sync. Never edit archived deliveries.
 
 ## Repo Integration
 

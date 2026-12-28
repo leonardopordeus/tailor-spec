@@ -56,6 +56,21 @@ Current behavior lives under `.specs/capabilities/<name>/`. Read
 [the capability format](references/capabilities.md) for the single-file and split layouts.
 Feature size and capability size are independent.
 
+## From feature to capability
+
+1. Read affected capabilities before planning. Record the starting revision and
+   [embedded changes](references/deltas.md) in the feature. A new owner needs only
+   its name and `absent`. No separate delta file is required.
+2. Approve, implement and verify as usual. “Verify” stops at Verified.
+3. “Sync” reconciles current requirements, design and reusable tests together.
+   “Finalize” also archives the feature under `.specs/archive/`. See
+   [sync and conflict handling](references/sync.md). No background process runs.
+   If another delivery changed the same rule, resolve that conflict before publishing.
+
+For example, raising the CSV limit during development revises the existing local R3.
+Reopen its load test and any checks sharing changed infrastructure. At sync, a mapping
+like `R3 -> invoice-export.R8` keeps the permanent ID stable across deliveries.
+
 ## Installation
 
 The skill is a folder: `SKILL.md` plus `references/`. Install it by placing that folder where
@@ -225,6 +240,9 @@ tailor-spec/
 ├── README.md                 # This file
 └── references/               # Spec templates and optional repository-guidance starter
     ├── AGENTS.md             # Optional starting point when a repository has no agent guidance
+    ├── capabilities.md       # Current behavior, design and checks
+    ├── deltas.md             # Feature-local changes and baseline
+    ├── sync.md               # Reconciliation and archival
     ├── ears.md               # The acceptance-criteria format, defined once for both paths
     ├── refinement.md         # How requirements are refined: sweep, classify, ask once, stop
     ├── compact-spec.md       # Compact path, whole spec: intent, criteria, design, risks, verification, plan
@@ -234,7 +252,7 @@ tailor-spec/
     └── tasks.md              # Full path: ordered plan with per-task unit tests
 ```
 
-Each template produces a file of the same name under `.specs/features/<feature-name>/`. Acceptance
+Each feature template produces a file of the same name under `.specs/features/<feature-name>/`. Acceptance
 criteria come from `ears.md` on both paths, so the format cannot drift between them.
 
 ## What belongs in your repo, not in a spec
