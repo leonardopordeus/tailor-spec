@@ -26,7 +26,7 @@ A feature moves through these steps:
 1. **Prepare** — read the repo rules, the active features and the system files involved
 2. **Specify** — draft the spec, compact or full, and get approval at each gate
 3. **Implement** — work through the tasks, each with its unit tests
-4. **Verify** — prove every requirement, run the full test suite, and mark the feature `Verified`
+4. **Verify** — prove every requirement, check for regressions, and mark the feature `Verified`
 5. **Close** — with the user's agreement, update the system files and remove the feature folder
 
 While a feature is open, keep iterating on the same spec, even after `Verified`. Once it is

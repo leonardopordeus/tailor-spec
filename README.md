@@ -13,6 +13,8 @@ change, and you approve it before it codes.
 
 tailor-spec applies the V-model: each level of the spec is paired with the check that closes it.
 
+- **The plan fits the change.** A small change gets one document and one approval. A risky one gets
+  a full specification with separate reviews. The agent picks the weight and says why.
 - **Proof is planned before the code.** Deciding how a requirement will be checked happens during
   design, while it can still change the design.
 - **Passing unit tests is not enough.** They close a task. A requirement closes only with an
