@@ -56,12 +56,8 @@ If the user asks for a specific weight, or for a single phase, do that instead.
 A compact spec that outgrows itself mid-flight gets split into the full set. Say why. The
 sections map one to one: intent and acceptance criteria into `requirements.md`, design and
 risks into `design.md`, verification into `test-plan.md`, plan into `tasks.md`. Keep the
-requirement IDs and their wording for every criterion whose meaning still holds, since
-everything downstream references them; where the promotion changed what a criterion actually
-demands, withdraw the old ID and add a new one rather than editing it in place. Everything
-else was approved against a smaller understanding of the work, so carry it across only where
-it still holds, and open the expanded documents at `Draft` for review rather than inheriting
-the compact spec's approval.
+existing IDs under the identity rules below. Carry across only still-valid work and evidence.
+Open all expanded documents at `Draft` for review, even if the Compact draft was approved.
 
 The reverse is rarer but allowed: full-path documents still at `Draft`, on work that turns out
 to hold no trigger, collapse into a single `compact-spec.md`. Anything already `Approved` stays
@@ -228,9 +224,19 @@ A feature is done when every task's unit tests pass, the standing gates are gree
 - If newly discovered repo instructions conflict with approved decisions, surface the conflict before rewriting
 - Update only the phases that need changes, but keep cross-file consistency
 - If requirements change, follow the affected IDs into design, test plan, and tasks and update every place they appear instead of leaving them stale
-- A new or reworded requirement needs a verification row before tasks are touched
+- A new or semantically revised requirement needs a verification row before tasks are touched
 
-Changing what a document *specifies* resets its status — a new or reworded criterion, a
+For an amendment, show the before/after criteria and affected decisions, risks, tasks,
+tests and seams at the next review. Keep the ID for a revision of the same obligation
+(e.g. 10k to 50k rows). Withdraw and replace it for unrelated behavior or a split.
+Never recycle a withdrawn ID. Follow dependencies transitively, including shared fixtures,
+interfaces and assumptions even when their rows reference other IDs. Reopen affected
+checkboxes and matrix rows, including dependent S rows. Mark old evidence superseded.
+If impact is uncertain, rerun the relevant checks. Preserve unrelated evidence and approvals.
+Review changed phases in order, pairing design and test plan as usual. Refresh the rollup
+only after approval, execution and verification. Recheck standing gates on the revised code.
+
+Changing what a document *specifies* resets its status — a new or semantically revised criterion, a
 different approach, an added or altered matrix row. That phase drops to `Draft` and needs
 approval again, along with every downstream document the change propagates into, and a
 task-owning document at `Implemented` or `Verified` drops with them: a feature cannot stay
