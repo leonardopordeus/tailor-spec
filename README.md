@@ -31,7 +31,7 @@ and ends by updating them.
 2. **Specify.** It drafts requirements, design, verification and tasks. You approve before any code.
 3. **Implement.** It works through the tasks. Each closes with its own unit tests.
 4. **Verify.** It proves each requirement with the check planned for it, and runs the project's full
-   automated suite, so delivered behavior does not break.
+   automated suite, or the regression policy it defines, so delivered behavior does not break.
 5. **Close.** With your agreement, it moves what stays true into the system files and removes
    the feature folder. Approvals and evidence remain in the branch or pull request history.
 
@@ -49,7 +49,7 @@ same rule, the agent stops before closing and asks which version should hold.
 
 **What the agent reads is fixed per step.** Planning reads `overview.md` and the domains listed under
 `Affects` in the spec, nothing else from `system/`. You review that list before approving. Because
-the choice can still be wrong, verification runs the whole suite rather than only related tests.
+the choice can still be wrong, verification runs the whole suite by default, not only related tests.
 These are instructions to a model, so use CI for anything that must be guaranteed.
 
 ## Planning a feature

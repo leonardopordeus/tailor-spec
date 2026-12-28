@@ -136,21 +136,22 @@ Mark only the criteria that touch existing behavior. An unmarked criterion is ne
 ```markdown
 - **R1:** [changes invoices.R3] THE SYSTEM SHALL return the export of 50,000 rows within 5 seconds
 - **R2:** [removes invoices.R5] THE SYSTEM SHALL accept exports above 10,000 rows
-- **R3:** [new in billing] WHEN a payment fails THE SYSTEM SHALL notify the account owner
+- **R3:** [preserves invoices.R1] WHEN the user selects Export THE SYSTEM SHALL download only the rows matching the active filters
+- **R4:** [new in billing] WHEN a payment fails THE SYSTEM SHALL notify the account owner
 ```
 
-Name the domain of a new criterion only when several are affected. Write the complete resulting
-behavior, not just the difference. For a removal, write what must be observable once the old rule
-is gone. Mark changed or removed seams the same way, in their matrix row.
+Use `preserves` when the design changes but the behavior must not, as in a refactor. Name the domain
+of a new criterion only when several are affected. Write the complete resulting behavior, not just
+the difference. For a removal, write what must be observable once the old rule is gone. Mark
+changed or removed seams the same way, in their matrix row.
 
 ## Requirement IDs
 
-Every acceptance criterion gets a stable `R<n>` ID. Design decisions, verification rows, and tasks reference these IDs, so a requirement change points straight at the work it affects.
+Every acceptance criterion gets a stable `R<n>` ID, cited by the design, verification rows and tasks it affects.
 
 - Never renumber an approved ID. Append new criteria; mark removed ones `(withdrawn)`
 - Keep the ID when the same obligation changes, such as a limit going from 10k to 50k rows. Withdraw it and add a new one when the behavior is different
 - A withdrawn criterion keeps its ID but stops being active — no coverage, no verification row, no task
-- Every rule below about "every requirement ID" means every active one
 - Seams the design invents that no requirement names get `S<n>` IDs in the verification matrix
 
 Acceptance criteria are written in the EARS patterns in `references/ears.md`. That format is
@@ -174,7 +175,7 @@ full path, `compact-spec.md` on the compact one. No other document goes past `Ap
 | Status | Set when |
 |---|---|
 | `Implemented` | Every task is checked and its unit tests pass |
-| `Verified` | Every active `R<n>` row and every planned `S<n>` row is closed, the project's full automated suite passes, and the standing gates are green |
+| `Verified` | Every active `R<n>` row and every planned `S<n>` row is closed, the project's full automated suite (or its written regression policy) passes, and the standing gates are green |
 
 A deferral does not earn `Verified`. The feature stays `Implemented` until the row closes or the
 user agrees to drop the obligation, by withdrawing the `R<n>` or approving a design or test plan
@@ -213,7 +214,7 @@ Each task closes when its own unit tests pass. That is not the finish line. Befo
 - Run the means the plan names, at the level it names; do not substitute a lower level because it passes and the real check is not written yet
 - Record the observable evidence, and run the manual procedures rather than assuming them
 - Close the `S<n>` rows too; they are planned work, not optional
-- Run the project's full automated suite, not only the tests that seem related, plus the manual checks of `overview.md` and the domains in `Affects`. Suites that only run in CI must pass there. A failure in a behavior this feature does not explicitly change is a regression: fix it, or get approval to change that requirement
+- Run the project's full automated suite, unless its written rules define another regression policy, plus the manual checks of `overview.md` and the domains in `Affects`. Suites that only run in CI must pass there. A failure in a behavior this feature does not explicitly change is a regression: fix it, or get approval to change that requirement
 - Report failures plainly, with the output, instead of quietly widening the requirement
 - If a requirement cannot be verified as planned, move it to the gaps section and let the user decide whether to defer it or revise the criteria
 
@@ -229,6 +230,7 @@ the feature complete.
 - Preserve `Approved` decisions unless the user asks to revisit them. If new repo instructions conflict with one, surface it before rewriting
 - Show the before and after, plus the decisions, tasks and checks affected
 - Follow the affected IDs through every document, and through shared interfaces and fixtures even where the IDs differ
+- Reassess compact or full when scope, dependencies or risk change
 - Give a new or changed requirement its verification row before touching tasks
 - Reopen the affected tasks and matrix rows and mark their old evidence superseded. When unsure whether a check is affected, rerun it. Everything else keeps its evidence
 
@@ -242,14 +244,12 @@ the status reset nothing.
 ## Close the Feature
 
 Once a feature is `Verified`, ask: "Should I close this feature? I will update `<files>` and remove
-its folder." On agreement, follow `references/close-feature.md`. If the user declines, leave the
+its folder." Skip the question if the user already asked to close it. Then follow `references/close-feature.md`. If the user declines, leave the
 folder and say that the system files do not reflect this delivery yet.
 
 ## Repo Integration
 
-The spec is committed with the code it describes, and the change that implements it points back at the spec so reviewers can read the intent behind the diff.
-
-- Reference the spec path in the pull request or change description
+- Commit the spec with the code it describes, and reference its path in the pull request or change description
 - Record the tracker issue in the spec when the project uses one
 
 Everything else about how changes land — branch naming, commit format, PR templates, review requirements — belongs to the project. Take it from the rule files found while preparing; do not invent a convention the repo has not chosen.
