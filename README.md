@@ -56,7 +56,8 @@ and ends by updating them.
 4. **Verify.** It proves each requirement with the check planned for it, and runs the project's full
    automated suite, or the regression policy it defines, so delivered behavior does not break.
 5. **Close.** With your agreement, it moves what stays true into the system files and removes
-   the feature folder. Approvals and evidence remain in the branch or pull request history.
+   the feature folder. Approvals and evidence remain in the project's history. How changes are
+   committed and merged is up to your project.
 
 For example, `invoice-csv-export` delivers the first export and adds its rules to `invoices.md`.
 Months later, `larger-invoice-exports` raises the row limit. It marks one criterion as
@@ -115,7 +116,7 @@ excludes, or drops it. Only what is unsafe to guess becomes a question, asked in
 initial batch; follow-ups are limited to contradictions or newly revealed points unsafe to guess.
 Relevant findings land in the draft for the normal review gate; dropped items are omitted.
 
-Output lands in `.specs/features/<feature-name>/` and is committed alongside the code. Specs
+Output lands in `.specs/features/<feature-name>/` in your repository. Specs
 created by earlier versions directly under `.specs/<feature-name>/` resume where they are.
 
 ## Installation
@@ -282,7 +283,8 @@ Where the skill differs from the playbook:
   it back to `Draft` for approval.
 - **Delivered specs are folded in.** The playbook commits `intent.md`, `spec.md` and `plan.md` and
   uses the chain of commits as the audit trail. Here, closing a feature moves what stays true into
-  `.specs/system/` and removes its folder, so with squash merges the trail stays in the pull request.
+  `.specs/system/` and removes its folder, so how long the trail is kept depends on how your project
+  preserves its history.
 
 The skill also follows the playbook's principle that controls belong in code: skills are
 advisory, so standing gates are enforced by the repository's hooks and CI rather than restated in

@@ -66,7 +66,7 @@ may have changed.
 
 - List `.specs/features/`. Mention any `Verified` feature still there, since the system files may be out of date
 - Read `overview.md`, choose the affected domains from its index, and read those
-- If the project has code but no `overview.md`, draft a short one from the code, tests and existing docs, using `references/overview.md`. Mark what you could not confirm. Present it at the first review gate and commit it once approved. List every domain in its index, but write a domain file only when a feature touches it
+- If the project has code but no `overview.md`, draft a short one from the code, tests and existing docs, using `references/overview.md`. Mark what you could not confirm. Present it at the first review gate. List every domain in its index, but write a domain file only when a feature touches it
 - Resume older specs found directly under `.specs/<name>/` where they are
 
 If the user only asks how something works today, answer from `overview.md` and the
@@ -128,7 +128,7 @@ asked for it or approved moving past planning.
 
 Every spec states what it changes in the system:
 
-- **Based on** — the full commit the system files were read from, preferably on the main branch, or `new` if there are none
+- **Based on** — the full commit the system files were read from, or `new` if there were none before this feature
 - **Affects** — the domain files involved, plus `overview` when the architecture, a global rule or an end-to-end flow changes. The user reviews this list at the first gate
 
 Mark only the criteria that touch existing behavior. An unmarked criterion is new.
@@ -249,10 +249,10 @@ folder and say that the system files do not reflect this delivery yet.
 
 ## Repo Integration
 
-- Commit the spec with the code it describes, and reference its path in the pull request or change description
+- Keep the spec in the repository with the code it describes, and reference its path in the change description
 - Record the tracker issue in the spec when the project uses one
 
-Everything else about how changes land — branch naming, commit format, PR templates, review requirements — belongs to the project. Take it from the rule files found while preparing; do not invent a convention the repo has not chosen.
+How changes are committed, integrated, reviewed and merged belongs to the project. Follow the rule files found while preparing; do not impose a Git workflow or invent a convention the repo has not chosen.
 
 ## Consistency Checks
 
@@ -275,6 +275,6 @@ Good specs are specific enough that another engineer could implement from them, 
 
 ## Rules
 
-- Spec files are committed alongside code
+- Spec files live in the repository, alongside the code
 - One spec per feature, in its own folder
 - Once `overview.md` exists, system files change only when a feature is closed
