@@ -1,33 +1,85 @@
 ---
 name: tailor-spec
-description: "Spec-driven workflow for shaping a feature before coding. Use when the user wants to plan a feature, sync capabilities, finalize or amend an active feature, write or update a spec, define requirements, work through design, plan verification, break work into tasks, or references `.specs/`."
+description: "Spec-driven workflow for shaping a feature before coding. Use when the user wants to plan a feature, change one in progress, close a finished one, write or update a spec, define requirements, work through design, plan verification, break work into tasks, or references `.specs/`."
 ---
 
 # Spec-Driven Development
 
-Turn a fuzzy feature request into a concrete plan in `.specs/features/<feature-name>/`.
+Turn a fuzzy feature request into an approved plan, build it, prove it, and keep a record of
+what the system does.
 
-If a spec already exists, read it first, check its `Status` lines, and continue from the current phase instead of recreating everything.
+## How it works
 
-Pick a short kebab-case feature name describing the capability — `user-auth`, `billing-export`, `search-filters` — and work under `.specs/features/<feature-name>/`.
+Everything lives in one of two places:
 
-## Route changes before creating files
+| Place | Holds | Lifetime |
+|---|---|---|
+| `.specs/features/<name>/` | Work in progress: what will change, how, and its proof | Until delivered |
+| `.specs/system/` | What the system is now: behavior, business rules, architecture, and how to test it as a whole | Permanent |
 
-After preflight, compare the request with active work by intent and delivery boundary.
-Read the matching spec before choosing a name. If several match and the choice affects
-scope, ask which delivery owns it. Explain the choice in one sentence.
+In `system/`, `overview.md` covers the whole and indexes the domains. Each domain has one file, such as
+`invoices.md`, with its rules, design and checks. A domain is a business responsibility with its own
+rules and vocabulary, not a screen, technical layer or team.
 
-- **Refinement** clarifies wording without changing behavior, design obligations or proof.
-  Edit in place and retain approvals. A new interpretation of an ambiguous rule that changes
-  an expected result is an amendment.
-- **Amendment** changes the same intended outcome in the same delivery. Reuse the folder,
-  refine the changed scope, reassess Compact/Full and follow Working with Existing Specs.
-  A larger implementation alone does not justify another feature.
-- **New feature** has independent intent or a separate delivery. Start a fresh spec and
-  link related work. Never reopen delivered history for a later change.
+A feature moves through these steps:
 
-For example, clarifying a CSV column label in prose is refinement, changing its exported
-format mid-delivery is an amendment, and separately shipping scheduled exports is new work.
+1. **Prepare** — read the repo rules, the active features and the system files involved
+2. **Specify** — draft the spec, compact or full, and get approval at each gate
+3. **Implement** — work through the tasks, each with its unit tests
+4. **Verify** — prove every requirement, run the full test suite, and mark the feature `Verified`
+5. **Close** — with the user's agreement, update the system files and remove the feature folder
+
+While a feature is open, keep iterating on the same spec, even after `Verified`. Once it is
+closed, a later change opens a new feature, usually compact, that updates the same system files.
+
+Name both in short kebab-case: a feature after the change (`invoice-csv-export`), a domain after its
+business responsibility (`invoices`).
+
+## What to Read
+
+Besides the code, read exactly what the step lists. Do not open other files in `references/` or
+`.specs/system/`.
+
+| Step | Read |
+|---|---|
+| Prepare | Repo rules, `.specs/system/overview.md`, the domain files in `Affects`, `references/refinement.md`, and `references/overview.md` only if the project has no overview yet |
+| Specify | The feature spec so far, `references/ears.md`, and `references/compact-spec.md` on the compact path or `references/full-path.md` and the template of the current phase on the full one |
+| Implement | The feature spec |
+| Verify | The feature spec, plus the Verification sections of `overview.md` and the domain files in `Affects` |
+| Close | The feature spec, `references/close-feature.md`, `overview.md`, the files in `Affects`, and the `references/domain.md` or `references/overview.md` template for a file that does not exist yet |
+
+Choose `Affects` from the index in `overview.md`, without opening domains to decide. If another domain
+turns out to be involved, add it to `Affects`, tell the user, and only then read it.
+
+## Prepare
+
+Do this once, before drafting. Repeat it when resuming in a later session or when repo guidance
+may have changed.
+
+**Read the repo rules.**
+
+- Read `AGENTS.md`, `CLAUDE.md` or the equivalent, plus documents that could change the spec: `README`, `CONTRIBUTING`, architecture notes
+- Treat the verification the project already requires — SAST, SCA, lint, coverage, mandatory review — as in force; do not restate it in the spec
+- Follow the repo's own conventions over generic assumptions, and surface conflicts between rule sources instead of silently picking one
+
+**Read the existing specs.**
+
+- List `.specs/features/`. Mention any `Verified` feature still there, since the system files may be out of date
+- Read `overview.md`, choose the affected domains from its index, and read those
+- If the project has code but no `overview.md`, draft a short one from the code, tests and existing docs, using `references/overview.md`. Mark what you could not confirm. Present it at the first review gate and commit it once approved. List every domain in its index, but write a domain file only when a feature touches it
+- Resume older specs found directly under `.specs/<name>/` where they are
+
+If the user only asks how something works today, answer from `overview.md` and the
+relevant domain, point out any mismatch with the code, and do not start a feature.
+
+**Decide where the request belongs.** If it is unclear which active feature owns it, ask.
+
+- **Clarification** — the wording changes but no expected result does. Edit in place and keep approvals
+- **Change to an active feature** — same goal, same delivery. Follow Changing an Active Feature
+- **New feature** — a different goal, or work delivered separately. Create a new folder
+
+**Refine.** Follow `references/refinement.md` even when the request looks clear. Ask only what the
+repository and existing specs cannot answer safely. With nothing to ask, draft.
 
 ## Choosing the Weight
 
@@ -53,59 +105,50 @@ shape, change shape before continuing.
 
 If the user asks for a specific weight, or for a single phase, do that instead.
 
-A compact spec that outgrows itself mid-flight gets split into the full set. Say why. The
-sections map one to one: intent and acceptance criteria into `requirements.md`, design and
-risks into `design.md`, verification into `test-plan.md`, plan into `tasks.md`. Keep the
-existing IDs under the identity rules below. Carry across only still-valid work and evidence.
-Open all expanded documents at `Draft` for review, even if the Compact draft was approved.
+A compact spec that outgrows itself gets split into the full set. Say why. Intent and criteria go to
+`requirements.md`, design and risks to `design.md`, verification to `test-plan.md`, plan to
+`tasks.md`. Keep IDs, system changes and their markers, carry across only work and evidence
+that still hold, and open every document at `Draft` for review.
 
-The reverse is rarer but allowed: full-path documents still at `Draft`, on work that turns out
-to hold no trigger, collapse into a single `compact-spec.md`. Anything already `Approved` stays
-where it is — demoting past an approval throws away review the user already gave.
+Full documents still at `Draft` may collapse into a compact spec if no trigger holds. Once any is
+`Approved`, stay on the full path rather than discard a review the user already gave.
 
 ## Workflow
 
 ```text
-compact:  preflight -> compact-spec.md -> review -> implement -> verify
-full:     preflight -> requirements.md -> review -> design.md + test-plan.md -> review -> tasks.md -> review -> implement -> verify
+compact:  prepare -> compact-spec.md -> review -> implement -> verify -> close
+full:     prepare -> requirements.md -> review -> design.md + test-plan.md -> review -> tasks.md -> review -> implement -> verify -> close
 ```
 
-Review before implementation because it reduces rework and exposes mistakes early. Complete one phase at a time and stop for approval before the next. On the full path, do not merge phases into a single draft — design and test plan are the one exception, written and reviewed together. The compact path is one phase by design, not a merged full path.
+Complete one phase at a time and stop for approval before the next. On the full path, only design
+and test plan are written and reviewed together. Do not start implementation unless the user has
+asked for it or approved moving past planning.
 
-Do not start implementation unless the user has asked for it or approved moving past planning.
+## System Changes
 
-## Repo-Rule Preflight
+Every spec states what it changes in the system:
 
-Run this once, before the first phase is drafted — not again for each phase. Re-run it when
-resuming a spec in a later session, or when repo guidance may have changed since.
+- **Based on** — the full commit the system files were read from, preferably on the main branch, or `new` if there are none
+- **Affects** — the domain files involved, plus `overview` when the architecture, a global rule or an end-to-end flow changes. The user reviews this list at the first gate
 
-- Read agent-native instruction files when present: `AGENTS.md`, `CLAUDE.md`, or the equivalent for the active tools
-- Note standing verification the project already requires — SAST, SCA, lint, coverage thresholds, mandatory review — and treat it as in force rather than restating it in the spec
-- Read related documents that could change the spec: `README`, `CONTRIBUTING`, architecture notes, existing approved specs
-- Prefer repo-local instructions over generic assumptions
-- Respect custom rule files the repo already uses; do not introduce a new constitution convention
-- Surface conflicts between rule sources instead of silently picking one
+Mark only the criteria that touch existing behavior. An unmarked criterion is new.
 
-Read relevant current capabilities using `references/capabilities.md` and check both
-`.specs/features/` and legacy `.specs/<feature-name>/` for active work. Resume legacy
-specs in place. If both layouts claim the same delivery, resolve ownership before editing.
-For current-behavior questions, answer from capabilities and flag any code discrepancies
-without starting a feature.
+```markdown
+- **R1:** [changes invoices.R3] THE SYSTEM SHALL return the export of 50,000 rows within 5 seconds
+- **R2:** [removes invoices.R5] THE SYSTEM SHALL accept exports above 10,000 rows
+- **R3:** [new in billing] WHEN a payment fails THE SYSTEM SHALL notify the account owner
+```
 
-Then check whether the request is missing anything that would materially change the spec — goals and success criteria, scope boundaries, constraints and integrations, edge cases and failure handling.
-
-Refine with `references/refinement.md` before drafting, even when the request looks clear: run a proportional sweep, settle the open points, and ask only what the repository and the existing spec cannot answer safely. With nothing to ask, draft.
-
-## Embedded changes
-
-Use `references/deltas.md` when drafting or revising either path. Carry owner, baseline
-and operations through promotion or demotion. Check affected seams in design review.
+Name the domain of a new criterion only when several are affected. Write the complete resulting
+behavior, not just the difference. For a removal, write what must be observable once the old rule
+is gone. Mark changed or removed seams the same way, in their matrix row.
 
 ## Requirement IDs
 
 Every acceptance criterion gets a stable `R<n>` ID. Design decisions, verification rows, and tasks reference these IDs, so a requirement change points straight at the work it affects.
 
 - Never renumber an approved ID. Append new criteria; mark removed ones `(withdrawn)`
+- Keep the ID when the same obligation changes, such as a limit going from 10k to 50k rows. Withdraw it and add a new one when the behavior is different
 - A withdrawn criterion keeps its ID but stops being active — no coverage, no verification row, no task
 - Every rule below about "every requirement ID" means every active one
 - Seams the design invents that no requirement names get `S<n>` IDs in the verification matrix
@@ -131,88 +174,38 @@ full path, `compact-spec.md` on the compact one. No other document goes past `Ap
 | Status | Set when |
 |---|---|
 | `Implemented` | Every task is checked and its unit tests pass |
-| `Verified` | Every active `R<n>` row and every planned `S<n>` row is closed, and the standing gates are green |
+| `Verified` | Every active `R<n>` row and every planned `S<n>` row is closed, the project's full automated suite passes, and the standing gates are green |
 
-A deferral does not earn `Verified`. A document with an open row in Gaps & Deferrals stays
-`Implemented` until that row closes or the obligation is formally dropped — an `R<n>` by the
-user withdrawing the criterion, an `S<n>` by an approved revision to the design or test plan
-that removes the seam. Both are scope changes and need the user's agreement. `Verified` must
-never mean "verified except for the parts we skipped."
+A deferral does not earn `Verified`. The feature stays `Implemented` until the row closes or the
+user agrees to drop the obligation, by withdrawing the `R<n>` or approving a design or test plan
+without the `S<n>`.
 
-Progress itself lives in the task checkboxes and the matrix `Status` column. The document
-status is a rollup of those, not a second place to record them.
+Progress lives in the task checkboxes and the matrix `Status` column. The document status only
+summarizes them.
 
-## Compact — one document
+## Planning Rules
 
-Create `.specs/features/<feature-name>/compact-spec.md` using `references/compact-spec.md`. One
-document covering intent, acceptance criteria, design, risks, verification, and plan — the same
-ground the four full-path documents cover, in one place.
+These hold on both paths:
 
-Everything the full path requires still holds, at lower fidelity — testable criteria with IDs,
-design decisions tagged with the IDs they serve, risks named with their mitigation or why they
-are accepted, a verification row per active ID, unit
-tests owned by the task that produces the code, written steps for anything checked manually,
-and an explicit deferral for anything that cannot be verified as planned.
+- Criteria are testable, specific, and cover failure and edge cases. Call out assumptions the user has not confirmed
+- Design decisions and risks cite the IDs they serve or threaten
+- Every active `R<n>` is addressed by the design, one matrix row and at least one task. A manual row needs no task for the check itself
+- Choose the verification level from the boundary the requirement claims, not from what is easy to write. Requirements close at acceptance or integration level; a unit test never closes one
+- Set mode independently of level: a manual check is still acceptance or integration scoped
+- State the observable evidence, not the name of the code under test, and record thresholds and how they are measured
+- Add an `S<n>` row for a seam no requirement names, so a break points at a component
+- Write real steps for manual checks. If something cannot be verified, say why under Gaps & Deferrals instead of inventing a row
+- Every `Automated` row has a task that produces it. Include migration, docs or rollout tasks when they matter
+- Every task that produces code owns its unit tests, naming the behavior they pin down. They are mandatory, in any order within the task, and never deferred to a testing task at the end
 
-Stop and ask: "Does this look right? Should I start implementing?"
+**Compact:** write `.specs/features/<feature-name>/compact-spec.md` from
+`references/compact-spec.md`. Stop and ask: "Does this look right? Should I start implementing?"
 
-## Full — Phase 1: Requirements
+**Full:** follow `references/full-path.md`.
 
-Use `references/requirements.md`. Focus on user value and externally visible behavior.
+## Implement and Verify
 
-- Write the intent: who benefits, what they need, and why it matters
-- Write acceptance criteria that are testable and specific
-- Include edge cases, failure modes, and explicit out-of-scope items
-- Settle open points as `references/refinement.md` describes; call out assumptions the user has not confirmed
-
-Stop and ask: "Does this look right? Should I proceed to design?"
-
-## Full — Phase 2: Design and Test Plan
-
-Only after requirements are approved. Use `references/design.md`.
-
-- Describe the technical approach: components, interfaces, data flow, constraints
-- Tie decisions back to requirement IDs and record the tradeoffs
-- Fill the coverage table; every active ID is addressed. A criterion the feature no longer needs is withdrawn in requirements review, not excluded here; one that existing behavior already satisfies records that behavior as its coverage
-- Cover data model changes, integration points, dependencies, error handling
-- Call out risks, open questions, and decisions needing user confirmation
-
-Then `references/test-plan.md`. It belongs in this phase because deciding how a requirement will be observed often changes the design that has to support it.
-
-- Give every active requirement ID a matrix row
-- Choose the level from the boundary the requirement claims, not from what is easy to write
-- Requirements describe externally observable behavior, so they close at acceptance or integration level; a unit test is supporting evidence and never closes a requirement
-- Set mode independently of level — a manual check is still acceptance or integration scoped
-- State the observable evidence, not the name of the code under test
-- Add `S<n>` rows for seams the design invents that no requirement names, so a break localizes to a component instead of surfacing as an acceptance failure with no cause
-- Write real steps for anything verified manually
-- Record thresholds and measurement methods for non-functional requirements
-- Surface anything that cannot be verified, with the reason, instead of inventing a row
-
-Feed anything that constrains verification back into the design's testability section.
-
-Review both documents together. Stop and ask: "Does this design and test plan work? Should I proceed to tasks?"
-
-## Full — Phase 3: Tasks
-
-Only after the design and test plan are approved. Use `references/tasks.md`.
-
-- Break work into ordered, implementable tasks that produce visible progress
-- Tag each task with the requirement IDs it serves; every active ID appears at least once
-- Give every code-producing task its own unit test sub-step, naming the behavior it pins down
-- Derive acceptance and integration work from `test-plan.md`: every `Automated` row needs a task that produces it, plus tasks for the fixtures or environment it depends on
-- Include migrations, docs, or rollout work when they matter
-- Note dependencies and sequencing so implementation does not stall later
-
-Unit tests are mandatory and belong to the task that produces the code — not deferred into a testing task at the end, and not required first; the order within a task is the implementer's choice. A task is not complete until its tests pass.
-
-Do not restate the verification matrix here. It lives in `test-plan.md`.
-
-Stop and ask: "Does this plan look good? Should I start implementing?"
-
-## Implementation and Verification
-
-Only after approval. Follow tasks in order, marking each `- [x]` when done. If implementation reveals missing or contradictory spec details, pause affected work, surface the gap and route the change above.
+Only after approval. Follow tasks in order, marking each `- [x]` when done. If implementation reveals missing or contradictory spec details, pause affected work, surface the gap, and update the spec before continuing.
 
 Each task closes when its own unit tests pass. That is not the finish line. Before reporting the feature complete, work through the verification matrix and fill its Status column:
 
@@ -220,49 +213,37 @@ Each task closes when its own unit tests pass. That is not the finish line. Befo
 - Run the means the plan names, at the level it names; do not substitute a lower level because it passes and the real check is not written yet
 - Record the observable evidence, and run the manual procedures rather than assuming them
 - Close the `S<n>` rows too; they are planned work, not optional
+- Run the project's full automated suite, not only the tests that seem related, plus the manual checks of `overview.md` and the domains in `Affects`. Suites that only run in CI must pass there. A failure in a behavior this feature does not explicitly change is a regression: fix it, or get approval to change that requirement
 - Report failures plainly, with the output, instead of quietly widening the requirement
 - If a requirement cannot be verified as planned, move it to the gaps section and let the user decide whether to defer it or revise the criteria
 
-The project's standing gates still apply. Run what the rule files say to run locally, and do not report a feature complete while its pipeline checks are failing. Their results belong in the pipeline, not copied into the spec.
+Run the project's standing gates as its rule files say. Their results belong in the pipeline, not
+in the spec.
 
-A feature is done when every task's unit tests pass, the standing gates are green, and every active `R<n>` row and planned `S<n>` row is closed. Set the task-owning document to `Verified`. Any deferred requirement or seam leaves the feature at `Implemented` — say so plainly rather than reporting it complete.
+When every task, matrix row, system check and standing gate is closed, set the task-owning document to
+`Verified`. If anything was deferred or a gate is failing, say so plainly instead of reporting
+the feature complete.
 
-## Working with Existing Specs
+## Changing an Active Feature
 
-- Read the existing documents and their status lines before editing
-- Re-run the preflight if repo guidance may have changed
-- Preserve `Approved` decisions unless the user asks to revisit them
-- If newly discovered repo instructions conflict with approved decisions, surface the conflict before rewriting
-- Update only the phases that need changes, but keep cross-file consistency
-- If requirements change, follow the affected IDs into design, test plan, and tasks and update every place they appear instead of leaving them stale
-- A new or semantically revised requirement needs a verification row before tasks are touched
+- Preserve `Approved` decisions unless the user asks to revisit them. If new repo instructions conflict with one, surface it before rewriting
+- Show the before and after, plus the decisions, tasks and checks affected
+- Follow the affected IDs through every document, and through shared interfaces and fixtures even where the IDs differ
+- Give a new or changed requirement its verification row before touching tasks
+- Reopen the affected tasks and matrix rows and mark their old evidence superseded. When unsure whether a check is affected, rerun it. Everything else keeps its evidence
 
-For an amendment, show the before/after criteria and affected decisions, risks, tasks,
-tests and seams at the next review. Keep the ID for a revision of the same obligation
-(e.g. 10k to 50k rows). Withdraw and replace it for unrelated behavior or a split.
-Never recycle a withdrawn ID. Follow dependencies transitively, including shared fixtures,
-interfaces and assumptions even when their rows reference other IDs. Reopen affected
-checkboxes and matrix rows, including dependent S rows. Mark old evidence superseded.
-If impact is uncertain, rerun the relevant checks. Preserve unrelated evidence and approvals.
-Review changed phases in order, pairing design and test plan as usual. Refresh the rollup
-only after approval, execution and verification. Recheck standing gates on the revised code.
+Changing what a document *specifies* — a criterion, an approach, a matrix row — returns it to
+`Draft` for approval, along with every downstream document the change reaches. A task-owning
+document at `Implemented` or `Verified` returns with them.
 
-Changing what a document *specifies* resets its status — a new or semantically revised criterion, a
-different approach, an added or altered matrix row. That phase drops to `Draft` and needs
-approval again, along with every downstream document the change propagates into, and a
-task-owning document at `Implemented` or `Verified` drops with them: a feature cannot stay
-`Verified` against criteria that did not exist when it was verified. Re-close only the
-affected rows; rows the change does not touch keep their recorded evidence.
+Recording progress is not a specification change. Ticking a task, recording evidence and advancing
+the status reset nothing.
 
-Recording progress is not a specification change. Ticking a task box, recording observed
-evidence in the matrix and updating its `Status` cell, and advancing the document's status
-line itself are the workflow running as designed, and reset nothing.
+## Close the Feature
 
-## Finalization
-
-When asked to sync or finalize a Verified feature, follow `references/sync.md`. A verification-only
-request ends at Verified. Report pending consolidation separately from verification.
-Finalize includes archival after successful sync. Never edit archived deliveries.
+Once a feature is `Verified`, ask: "Should I close this feature? I will update `<files>` and remove
+its folder." On agreement, follow `references/close-feature.md`. If the user declines, leave the
+folder and say that the system files do not reflect this delivery yet.
 
 ## Repo Integration
 
@@ -271,21 +252,17 @@ The spec is committed with the code it describes, and the change that implements
 - Reference the spec path in the pull request or change description
 - Record the tracker issue in the spec when the project uses one
 
-Everything else about how changes land — branch naming, commit format, PR templates, review requirements — belongs to the project. Take it from the rule files found during the preflight; do not invent a convention the repo has not chosen.
+Everything else about how changes land — branch naming, commit format, PR templates, review requirements — belongs to the project. Take it from the rule files found while preparing; do not invent a convention the repo has not chosen.
 
-## Consistency checks
+## Consistency Checks
 
-At each review, check the artifacts available so far. Repeat across the complete set
-before marking Verified and before sync.
+At each review, before `Verified`, and before closing, read the documents and confirm:
 
-- Check for duplicate IDs, unknown targets and links to withdrawn items. Resolve
-  qualified references against the owning capability.
-- Trace each active R through design, tasks and its verification row. Check every
-  top-level task names the requirements it serves. Match each S in design to its
-  integration row. Capabilities retain design and verification without tasks.
-- Check approvals, open tasks, gaps and actual evidence against the claimed status.
-  Report inconsistencies by file and ID. Resolve them before advancing and never
-  infer approval or a passing result from a checkbox alone.
+- IDs are unique, and every reference points to an active one
+- Every active `R<n>` traces through design, a task and a matrix row; every `S<n>` has a matrix row
+- Each status matches the actual approvals, tasks and recorded evidence
+
+Report problems by file and ID and fix them before advancing. A ticked box alone is not evidence.
 
 ## Quality Bar
 
@@ -300,3 +277,4 @@ Good specs are specific enough that another engineer could implement from them, 
 
 - Spec files are committed alongside code
 - One spec per feature, in its own folder
+- Once `overview.md` exists, system files change only when a feature is closed

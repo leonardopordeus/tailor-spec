@@ -14,12 +14,12 @@ So that [reason / value]
 - **Current pain point:**
 - **Desired outcome:**
 
-<!-- For each owner, record the baseline and local-to-current changes as described
-in references/deltas.md. For a single new owner, additions are implicit. -->
+## System Changes
 
-## Affected Capabilities
+<!-- Mark the criteria that change existing behavior: [changes domain.R1], [removes domain.R1]. -->
 
-- [owner] @ [baseline]
+- **Based on:** [commit the system files were read from, or `new`]
+- **Affects:** [domain files, plus `overview` if the architecture, a global rule or an end-to-end flow changes]
 
 ## Acceptance Criteria
 

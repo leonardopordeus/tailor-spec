@@ -4,7 +4,55 @@ An agent-agnostic skill that turns fuzzy feature requests into concrete implemen
 Works with any coding agent that follows a SKILL.md / AGENTS.md convention (Claude Code,
 Codex, Agy, Cursor, and others).
 
-## What it does
+## How it works
+
+A **feature** is what is changing. The **system** is what exists now: what it does, its business
+rules, its architecture, and how to test it as a whole. Every feature starts from the system files
+and ends by updating them.
+
+```text
+ request
+    │
+    ▼
+ .specs/features/invoice-csv-export/        work in progress
+    specify ─► approve ─► implement ─► verify
+                                         │
+                                         ▼ close
+ .specs/system/                             what the system is now
+    overview.md   the whole: architecture, global rules, end-to-end flows, index of domains
+    invoices.md   one domain: business rules, design, checks
+                                         │
+                                         ▼
+                          the next feature starts from here
+```
+
+1. **Prepare.** The agent reads the repository rules, active features and system files involved,
+   then asks only what it cannot safely decide.
+2. **Specify.** It drafts requirements, design, verification and tasks. You approve before any code.
+3. **Implement.** It works through the tasks. Each closes with its own unit tests.
+4. **Verify.** It proves each requirement with the check planned for it, and runs the project's full
+   automated suite, so delivered behavior does not break.
+5. **Close.** With your agreement, it moves what stays true into the system files and removes
+   the feature folder. Approvals and evidence remain in the branch or pull request history.
+
+For example, `invoice-csv-export` delivers the first export and adds its rules to `invoices.md`.
+Months later, `larger-invoice-exports` raises the row limit. It marks one criterion as
+`[changes invoices.R3]` and updates that same rule when it is done.
+
+In an existing project, the agent drafts a short `overview.md` from the code and tests for you to
+review with the first feature. Domain files grow as features touch them.
+
+You can keep iterating while a feature is open: the agent edits the same spec and reopens only what
+the change affects. After it is closed, a later change opens a new feature that updates the same
+system files. So does a different goal or work delivered separately. If two features changed the
+same rule, the agent stops before closing and asks which version should hold.
+
+**What the agent reads is fixed per step.** Planning reads `overview.md` and the domains listed under
+`Affects` in the spec, nothing else from `system/`. You review that list before approving. Because
+the choice can still be wrong, verification runs the whole suite rather than only related tests.
+These are instructions to a model, so use CI for anything that must be guaranteed.
+
+## Planning a feature
 
 The agent picks the weight of the spec from the shape of the work, and says which it chose:
 
@@ -34,7 +82,7 @@ that can actually close it. A passing unit test is not evidence that a requireme
 the system boundary — unit tests close a *task*, the verification matrix closes a
 *requirement*, and both are required.
 
-Once, before the first phase is drafted, a repo-rule preflight reads `AGENTS.md`, `CLAUDE.md`,
+Once, before the first phase is drafted, the agent runs a preflight (the Prepare step): it reads `AGENTS.md`, `CLAUDE.md`,
 or equivalent agent-native guidance so specs align with local conventions — re-run when a spec
 is resumed later or repo guidance changes, not on every phase.
 
@@ -44,32 +92,8 @@ excludes, or drops it. Only what is unsafe to guess becomes a question, asked in
 initial batch; follow-ups are limited to contradictions or newly revealed points unsafe to guess.
 Relevant findings land in the draft for the normal review gate; dropped items are omitted.
 
-Output lands in `.specs/features/<feature-name>/` and is committed alongside the code.
-
-## Changing course
-
-Clarifications preserve approvals. For a behavior change within the same delivery, amend
-the active spec and review affected phases. For an independent delivery, start a feature.
-Older `.specs/<feature-name>/` folders resume in place.
-
-Current behavior lives under `.specs/capabilities/<name>/`. Read
-[the capability format](references/capabilities.md) for the single-file and split layouts.
-Feature size and capability size are independent.
-
-## From feature to capability
-
-1. Read affected capabilities before planning. Record the starting revision and
-   [embedded changes](references/deltas.md) in the feature. A new owner needs only
-   its name and `absent`. No separate delta file is required.
-2. Approve, implement and verify as usual. “Verify” stops at Verified.
-3. “Sync” reconciles current requirements, design and reusable tests together.
-   “Finalize” also archives the feature under `.specs/archive/`. See
-   [sync and conflict handling](references/sync.md). No background process runs.
-   If another delivery changed the same rule, resolve that conflict before publishing.
-
-For example, raising the CSV limit during development revises the existing local R3.
-Reopen its load test and any checks sharing changed infrastructure. At sync, a mapping
-like `R3 -> invoice-export.R8` keeps the permanent ID stable across deliveries.
+Output lands in `.specs/features/<feature-name>/` and is committed alongside the code. Specs
+created by earlier versions directly under `.specs/<feature-name>/` resume where they are.
 
 ## Installation
 
@@ -163,10 +187,13 @@ From there, the conversation drives the workflow:
 | "This touches the billing schema too." | Weighs the migration trigger and, if it holds, promotes to the full path with the IDs kept and the documents back at `Draft` |
 | "Use the full process." / "Only write the requirements." | Follows the requested weight or phase instead of choosing |
 | "Continue the invoice export spec." | Reads `.specs/features/invoice-csv-export/`, re-runs the preflight, and resumes from the current `Status` without re-asking for approvals |
+| "Raise the limit to 50,000 rows." (while in progress) | Updates R3, shows what it affects, and returns the spec to `Draft` for approval. Unaffected evidence is kept |
+| "Close it." | Updates `.specs/system/invoices.md`, and `overview.md` if needed, then removes the feature folder |
+| "How does invoice export work today?" | Answers from the system files, without starting a feature |
 
-## The process
+## The V-model
 
-The full path is a V. The left arm decomposes the feature; the right arm closes it. Each level
+This is how the specify, implement and verify steps fit together. The full path is a V. The left arm decomposes the feature; the right arm closes it. Each level
 is checked by the level facing it, at the boundary that level actually claims — not at whatever
 is easiest to write.
 
@@ -236,16 +263,17 @@ a spec (see [What belongs in your repo](#what-belongs-in-your-repo-not-in-a-spec
 
 ```text
 tailor-spec/
-├── SKILL.md                  # Workflow, phase rules, and the full ruleset
+├── SKILL.md                  # Workflow and the rules both paths share
 ├── README.md                 # This file
 └── references/               # Spec templates and optional repository-guidance starter
     ├── AGENTS.md             # Optional starting point when a repository has no agent guidance
-    ├── capabilities.md       # Current behavior, design and checks
-    ├── deltas.md             # Feature-local changes and baseline
-    ├── sync.md               # Reconciliation and archival
+    ├── overview.md           # System: the whole, with an index of domains
+    ├── domain.md             # System: one domain's rules, design and checks
+    ├── close-feature.md      # Moving a verified feature into the system files
     ├── ears.md               # The acceptance-criteria format, defined once for both paths
     ├── refinement.md         # How requirements are refined: sweep, classify, ask once, stop
     ├── compact-spec.md       # Compact path, whole spec: intent, criteria, design, risks, verification, plan
+    ├── full-path.md          # Full path: its three phases and review gates
     ├── requirements.md       # Full path: intent, criteria, out of scope
     ├── design.md             # Full path: architecture, data model, decisions, coverage, testability
     ├── test-plan.md          # Full path: verification matrix, environment, manual procedures, gaps
@@ -277,14 +305,8 @@ tick "SAST: passed" having run nothing. What a spec *can* own is the per-feature
 review this change triggers that a routine change would not, such as a new auth path needing
 a threat model. That goes in the test plan.
 
-## Consistency checks
-
-The agent checks IDs, coverage, approvals and evidence as each phase completes and
-before sync. These reviews use the Markdown files directly. The consuming project's
-hooks and CI enforce any required automated checks.
-
 ## Triggering
 
 The skill activates when the user asks to plan a feature, write or update a spec, define
-requirements, work through design, plan verification, break work into tasks, or references
-`.specs/`.
+requirements, work through design, plan verification, break work into tasks, change a feature in progress,
+close a finished one, or references `.specs/`.
