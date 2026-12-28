@@ -277,21 +277,11 @@ tick "SAST: passed" having run nothing. What a spec *can* own is the per-feature
 review this change triggers that a routine change would not, such as a new auth path needing
 a threat model. That goes in the test plan.
 
-## Optional structural validation
+## Consistency checks
 
-Run with Python 3.9+ from this checkout, passing individual, fully drafted folders.
-No Python runtime is required for the skill itself.
-
-```sh
-python3 scripts/validate.py /project/.specs/features/add-pix /project/.specs/capabilities/payments
-python3 -m unittest discover -s scripts -v
-```
-
-The checker expects the template headings, one-line bold criteria, top-level checkbox
-tasks, seam IDs in Design and matrix cells without embedded pipes. Close feature rows
-with `[x]` followed by observed evidence. It checks local ID coverage, matrix shape,
-task links and status consistency. It cannot establish actual approval, run the named
-tests, resolve cross-owner references or perform semantic sync. Review those separately.
+The agent checks IDs, coverage, approvals and evidence as each phase completes and
+before sync. These reviews use the Markdown files directly. The consuming project's
+hooks and CI enforce any required automated checks.
 
 ## Triggering
 

@@ -218,7 +218,7 @@ Each task closes when its own unit tests pass. That is not the finish line. Befo
 
 - Check each requirement against what actually got built, not against the task list
 - Run the means the plan names, at the level it names; do not substitute a lower level because it passes and the real check is not written yet
-- Prefix closed matrix cells with `[x]` followed by observable evidence, and run the manual procedures rather than assuming them
+- Record the observable evidence, and run the manual procedures rather than assuming them
 - Close the `S<n>` rows too; they are planned work, not optional
 - Report failures plainly, with the output, instead of quietly widening the requirement
 - If a requirement cannot be verified as planned, move it to the gaps section and let the user decide whether to defer it or revise the criteria
@@ -273,9 +273,19 @@ The spec is committed with the code it describes, and the change that implements
 
 Everything else about how changes land — branch naming, commit format, PR templates, review requirements — belongs to the project. Take it from the rule files found during the preflight; do not invent a convention the repo has not chosen.
 
-When using the optional `scripts/validate.py` checker, pass complete feature or capability
-folders as described in README. Declare S IDs in Design as well as the matrix. Review
-cross-owner links, actual evidence and approvals separately.
+## Consistency checks
+
+At each review, check the artifacts available so far. Repeat across the complete set
+before marking Verified and before sync.
+
+- Check for duplicate IDs, unknown targets and links to withdrawn items. Resolve
+  qualified references against the owning capability.
+- Trace each active R through design, tasks and its verification row. Check every
+  top-level task names the requirements it serves. Match each S in design to its
+  integration row. Capabilities retain design and verification without tasks.
+- Check approvals, open tasks, gaps and actual evidence against the claimed status.
+  Report inconsistencies by file and ID. Resolve them before advancing and never
+  infer approval or a passing result from a checkbox alone.
 
 ## Quality Bar
 
