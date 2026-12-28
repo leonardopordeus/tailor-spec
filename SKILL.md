@@ -96,6 +96,11 @@ Then check whether the request is missing anything that would materially change 
 
 Refine with `references/refinement.md` before drafting, even when the request looks clear: run a proportional sweep, settle the open points, and ask only what the repository and the existing spec cannot answer safely. With nothing to ask, draft.
 
+## Embedded changes
+
+Use `references/deltas.md` when drafting or revising either path. Carry owner, baseline
+and operations through promotion or demotion. Check affected seams in design review.
+
 ## Requirement IDs
 
 Every acceptance criterion gets a stable `R<n>` ID. Design decisions, verification rows, and tasks reference these IDs, so a requirement change points straight at the work it affects.

@@ -14,6 +14,13 @@ So that [reason / value]
 - **Current pain point:**
 - **Desired outcome:**
 
+<!-- For each owner, record the baseline and local-to-current changes as described
+in references/deltas.md. For a single new owner, additions are implicit. -->
+
+## Affected Capabilities
+
+- [owner] @ [baseline]
+
 ## Acceptance Criteria
 
 <!-- Cover the core success path, validation and error handling, important edge cases, and

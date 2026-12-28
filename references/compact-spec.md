@@ -15,6 +15,13 @@ So that [reason / value]
 - **Desired outcome:**
 - **Out of scope:**
 
+<!-- For each owner, record the baseline and local-to-current changes as described
+in references/deltas.md. For a single new owner, additions are implicit. -->
+
+## Affected Capabilities
+
+- [owner] @ [baseline]
+
 ## Acceptance Criteria
 
 - **R1:** [criterion]
