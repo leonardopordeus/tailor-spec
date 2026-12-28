@@ -44,7 +44,17 @@ excludes, or drops it. Only what is unsafe to guess becomes a question, asked in
 initial batch; follow-ups are limited to contradictions or newly revealed points unsafe to guess.
 Relevant findings land in the draft for the normal review gate; dropped items are omitted.
 
-Output lands in `.specs/<feature-name>/` and is committed alongside the code.
+Output lands in `.specs/features/<feature-name>/` and is committed alongside the code.
+
+## Changing course
+
+Clarifications preserve approvals. For a behavior change within the same delivery, amend
+the active spec and review affected phases. For an independent delivery, start a feature.
+Older `.specs/<feature-name>/` folders resume in place.
+
+Current behavior lives under `.specs/capabilities/<name>/`. Read
+[the capability format](references/capabilities.md) for the single-file and split layouts.
+Feature size and capability size are independent.
 
 ## Installation
 
@@ -95,7 +105,7 @@ says which weight it picked and why:
 ```text
 Compact: one screen, one endpoint inside the existing API, no new dependency, no auth change.
 I weighed "public contract" — the endpoint is new and alongside the existing ones, so it is not a break.
-Draft at .specs/invoice-csv-export/compact-spec.md. Does this look right? Should I start implementing?
+Draft at .specs/features/invoice-csv-export/compact-spec.md. Does this look right? Should I start implementing?
 ```
 
 An excerpt of the draft:
@@ -137,7 +147,7 @@ From there, the conversation drives the workflow:
 | "Looks good, implement it." | Sets `Status: Approved`, works through the plan, closes the matrix, and ends at `Verified` — or at `Implemented`, saying which row is still open |
 | "This touches the billing schema too." | Weighs the migration trigger and, if it holds, promotes to the full path with the IDs kept and the documents back at `Draft` |
 | "Use the full process." / "Only write the requirements." | Follows the requested weight or phase instead of choosing |
-| "Continue the invoice export spec." | Reads `.specs/invoice-csv-export/`, re-runs the preflight, and resumes from the current `Status` without re-asking for approvals |
+| "Continue the invoice export spec." | Reads `.specs/features/invoice-csv-export/`, re-runs the preflight, and resumes from the current `Status` without re-asking for approvals |
 
 ## The process
 
@@ -224,7 +234,7 @@ tailor-spec/
     └── tasks.md              # Full path: ordered plan with per-task unit tests
 ```
 
-Each template produces a file of the same name under `.specs/<feature-name>/`. Acceptance
+Each template produces a file of the same name under `.specs/features/<feature-name>/`. Acceptance
 criteria come from `ears.md` on both paths, so the format cannot drift between them.
 
 ## What belongs in your repo, not in a spec

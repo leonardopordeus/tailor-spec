@@ -5,11 +5,11 @@ description: "Spec-driven workflow for shaping a feature before coding. Use when
 
 # Spec-Driven Development
 
-Turn a fuzzy feature request into a concrete plan in `.specs/<feature-name>/`.
+Turn a fuzzy feature request into a concrete plan in `.specs/features/<feature-name>/`.
 
 If a spec already exists, read it first, check its `Status` lines, and continue from the current phase instead of recreating everything.
 
-Pick a short kebab-case feature name describing the capability — `user-auth`, `billing-export`, `search-filters` — and work under `.specs/<feature-name>/`.
+Pick a short kebab-case feature name describing the capability — `user-auth`, `billing-export`, `search-filters` — and work under `.specs/features/<feature-name>/`.
 
 ## Route changes before creating files
 
@@ -86,6 +86,12 @@ resuming a spec in a later session, or when repo guidance may have changed since
 - Respect custom rule files the repo already uses; do not introduce a new constitution convention
 - Surface conflicts between rule sources instead of silently picking one
 
+Read relevant current capabilities using `references/capabilities.md` and check both
+`.specs/features/` and legacy `.specs/<feature-name>/` for active work. Resume legacy
+specs in place. If both layouts claim the same delivery, resolve ownership before editing.
+For current-behavior questions, answer from capabilities and flag any code discrepancies
+without starting a feature.
+
 Then check whether the request is missing anything that would materially change the spec — goals and success criteria, scope boundaries, constraints and integrations, edge cases and failure handling.
 
 Refine with `references/refinement.md` before drafting, even when the request looks clear: run a proportional sweep, settle the open points, and ask only what the repository and the existing spec cannot answer safely. With nothing to ask, draft.
@@ -104,7 +110,7 @@ fixed — both paths use it, and a spec never defines its own variant.
 
 ## Status
 
-Every spec document carries a status line under its title:
+Every feature document carries a status line under its title:
 
 ```text
 Status: Draft
@@ -133,7 +139,7 @@ status is a rollup of those, not a second place to record them.
 
 ## Compact — one document
 
-Create `.specs/<feature-name>/compact-spec.md` using `references/compact-spec.md`. One
+Create `.specs/features/<feature-name>/compact-spec.md` using `references/compact-spec.md`. One
 document covering intent, acceptance criteria, design, risks, verification, and plan — the same
 ground the four full-path documents cover, in one place.
 
