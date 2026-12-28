@@ -1,6 +1,6 @@
 ---
 name: tailor-spec
-description: "Spec-driven workflow for shaping a feature before coding. Use when the user wants to plan a feature, write or update a spec, define requirements, work through design, plan verification, break work into tasks, or references `.specs/`."
+description: "Spec-driven workflow for shaping a feature before coding. Use when the user wants to plan a feature, amend an active feature, write or update a spec, define requirements, work through design, plan verification, break work into tasks, or references `.specs/`."
 ---
 
 # Spec-Driven Development
@@ -10,6 +10,24 @@ Turn a fuzzy feature request into a concrete plan in `.specs/<feature-name>/`.
 If a spec already exists, read it first, check its `Status` lines, and continue from the current phase instead of recreating everything.
 
 Pick a short kebab-case feature name describing the capability — `user-auth`, `billing-export`, `search-filters` — and work under `.specs/<feature-name>/`.
+
+## Route changes before creating files
+
+After preflight, compare the request with active work by intent and delivery boundary.
+Read the matching spec before choosing a name. If several match and the choice affects
+scope, ask which delivery owns it. Explain the choice in one sentence.
+
+- **Refinement** clarifies wording without changing behavior, design obligations or proof.
+  Edit in place and retain approvals. A new interpretation of an ambiguous rule that changes
+  an expected result is an amendment.
+- **Amendment** changes the same intended outcome in the same delivery. Reuse the folder,
+  refine the changed scope, reassess Compact/Full and follow Working with Existing Specs.
+  A larger implementation alone does not justify another feature.
+- **New feature** has independent intent or a separate delivery. Start a fresh spec and
+  link related work. Never reopen delivered history for a later change.
+
+For example, clarifying a CSV column label in prose is refinement, changing its exported
+format mid-delivery is an amendment, and separately shipping scheduled exports is new work.
 
 ## Choosing the Weight
 
@@ -187,7 +205,7 @@ Stop and ask: "Does this plan look good? Should I start implementing?"
 
 ## Implementation and Verification
 
-Only after approval. Follow tasks in order, marking each `- [x]` when done. If implementation reveals missing or contradictory spec details, stop and surface the gap instead of silently deviating.
+Only after approval. Follow tasks in order, marking each `- [x]` when done. If implementation reveals missing or contradictory spec details, pause affected work, surface the gap and route the change above.
 
 Each task closes when its own unit tests pass. That is not the finish line. Before reporting the feature complete, work through the verification matrix and fill its Status column:
 
