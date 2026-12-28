@@ -1,6 +1,6 @@
 ---
 name: tailor-spec
-description: "Spec-driven workflow for shaping a feature before coding. Use when the user wants to plan a feature, amend an active feature, write or update a spec, define requirements, work through design, plan verification, break work into tasks, or references `.specs/`."
+description: "Spec-driven workflow for shaping a feature before coding. Use when the user wants to plan a feature, sync capabilities, finalize or amend an active feature, write or update a spec, define requirements, work through design, plan verification, break work into tasks, or references `.specs/`."
 ---
 
 # Spec-Driven Development
@@ -257,6 +257,11 @@ affected rows; rows the change does not touch keep their recorded evidence.
 Recording progress is not a specification change. Ticking a task box, recording observed
 evidence in the matrix and updating its `Status` cell, and advancing the document's status
 line itself are the workflow running as designed, and reset nothing.
+
+## Finalization
+
+When asked to finalize a Verified feature, follow `references/sync.md`. A verification-only
+request ends at Verified. Report pending consolidation separately from verification.
 
 ## Repo Integration
 
