@@ -3,7 +3,7 @@
 <!-- Creates `.specs/system/overview.md`. Keep it to about one page: only what spans domains.
 If the repo already documents its architecture or test commands, link to them. -->
 
-## Overview
+## Purpose
 
 [What the system does and for whom, in one or two sentences.]
 

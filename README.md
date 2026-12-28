@@ -82,9 +82,9 @@ that can actually close it. A passing unit test is not evidence that a requireme
 the system boundary — unit tests close a *task*, the verification matrix closes a
 *requirement*, and both are required.
 
-Once, before the first phase is drafted, the agent runs a preflight (the Prepare step): it reads `AGENTS.md`, `CLAUDE.md`,
-or equivalent agent-native guidance so specs align with local conventions — re-run when a spec
-is resumed later or repo guidance changes, not on every phase.
+Once, before the first phase is drafted, the agent runs a preflight (the Prepare step): it reads
+`AGENTS.md`, `CLAUDE.md`, or equivalent agent-native guidance so specs align with local
+conventions — re-run when a spec is resumed later or repo guidance changes, not on every phase.
 
 Before drafting, the agent sweeps the request for gaps — business rules, user workflows, and
 the unusual conditions where defects hide — and settles each one: asks, recommends, assumes,
@@ -193,9 +193,9 @@ From there, the conversation drives the workflow:
 
 ## The V-model
 
-This is how the specify, implement and verify steps fit together. The full path is a V. The left arm decomposes the feature; the right arm closes it. Each level
-is checked by the level facing it, at the boundary that level actually claims — not at whatever
-is easiest to write.
+This is how the specify, implement and verify steps fit together. The full path is a V.
+The left arm decomposes the feature; the right arm closes it. Each level is checked by the level
+facing it, at the boundary that level actually claims — not at whatever is easiest to write.
 
 ```text
   ↓ SPECIFY                         VERIFY ↑
@@ -243,7 +243,12 @@ Compact is the default, so most features carry the playbook's three artifacts as
 document behind one approval gate. Promotion to the full path splits those sections into
 separate documents along the same lines.
 
-Where the skill is stricter than the playbook:
+The playbook names the artifacts of a single change. For the system as a whole it offers only a
+short architecture section in `CLAUDE.md`, so `.specs/system/` is this skill's own addition.
+`domain` is used in the everyday sense of a business area, close to a bounded context in
+Domain-Driven Design.
+
+Where the skill differs from the playbook:
 
 - **Traceability.** Every design decision, risk, verification row, and task references a stable
   `R<n>` ID, so a requirement change points straight at what it affects.
@@ -252,6 +257,9 @@ Where the skill is stricter than the playbook:
 - **Divergence stops the work.** Where the playbook updates `plan.md` in the same commit as the
   diverging code, the skill surfaces the gap first, and changing what a document specifies sends
   it back to `Draft` for approval.
+- **Delivered specs are folded in.** The playbook commits `intent.md`, `spec.md` and `plan.md` and
+  uses the chain of commits as the audit trail. Here, closing a feature moves what stays true into
+  `.specs/system/` and removes its folder, so with squash merges the trail stays in the pull request.
 
 The skill also follows the playbook's principle that controls belong in code: skills are
 advisory, so standing gates are enforced by the repository's hooks and CI rather than restated in
