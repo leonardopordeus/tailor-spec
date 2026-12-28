@@ -343,3 +343,7 @@ a threat model. That goes in the test plan.
 The skill activates when the user asks to plan a feature, write or update a spec, define
 requirements, work through design, plan verification, break work into tasks, change a feature in progress,
 close a finished one, or references `.specs/`.
+
+## License
+
+[MIT](LICENSE)
