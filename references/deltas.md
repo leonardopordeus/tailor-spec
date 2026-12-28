@@ -30,3 +30,11 @@ replacing the requirement. Mark removed seams in the design with their target an
 the disconnected path before retiring it. Assign one owner per local ID. Split cross-owner
 effects into linked criteria. Amend against the original baseline, folding successive edits
 into one net operation per target. Drop cancelled additions without reusing approved IDs.
+
+## Baseline
+
+Record a full Git commit that reproduces the starting owner files exactly. For an
+absent owner record `absent` and check for concurrent creation at sync. With uncommitted
+inputs or no Git history, preserve the exact original files under the feature's
+`baseline/<owner>/` and reference that snapshot instead. Never silently refresh the
+baseline on resume. If the target cannot be inspected, report sync pending.

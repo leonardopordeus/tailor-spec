@@ -6,6 +6,25 @@ standing gates for the integrated code. Stop on stale evidence or missing approv
 For legacy specs without mappings, reconstruct and review intended deltas first.
 Use the normal amendment flow for new decisions. Mechanical sync adds no approval gate.
 
+## Compare before writing
+
+Resolve the original baseline from the recorded commit or snapshot. Compare it with
+the latest integration target plus pending local work and the proposed result, per
+obligation, decision and check. Missing history is a blocker, never assume an empty base.
+
+| Current relative to baseline | Action |
+|---|---|
+| Unchanged | Apply proposed change |
+| Already at proposed result | Reuse current identity and content |
+| Independent edits | Preserve both and recheck dependencies |
+| Conflicting edits, removal versus edit, or ambiguous identity | Stop the batch and present all three versions |
+
+For example, if a timeout started at 30 minutes, current is 60 and proposed is 15,
+ask which rule should hold. Never prefer the latest writer. Reconcile approved choices
+against a fresh baseline, revisit dependent evidence even for unchanged criteria and
+rerun affected tests. Recheck the target revision and working files immediately before
+publishing. Recompute if either moved. On merge or rebase repeat against the new target.
+
 ## Prepare one candidate across all owners
 
 1. Resolve each local R and S to a qualified permanent ID. For additions allocate above
