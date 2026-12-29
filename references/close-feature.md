@@ -33,6 +33,6 @@ operations as part of closing unless the user or the repo rules ask for it.
 
 If any step fails, restore the system files to how they were and keep the feature.
 
-If the system files or the code change after closing but before delivery, repeat the checks in
-steps 1, 2 and 5 using the checks now in `.specs/system/`. If a rule has to change, restore the
-feature folder if available, or open a new feature.
+If the code or system files change after closing but before delivery, check `.specs/system/` for
+conflicting edits, recheck consistency (step 5), and rerun the affected checks there. If a rule
+has to change, restore the feature folder if available, or open a new feature.
